@@ -11,7 +11,6 @@ class AccountOpeningApplicationTests {
 
 	@Test
 	void contextLoads() {
-		assertEquals(" ", "  ");
 	}
 
 }
