@@ -1,5 +1,12 @@
+server.port: 8081
 spring:
   application.name: account-opening
   data:
     mongodb:
       uri: "mongodb://localhost:27017/account-opening"
+springdoc:
+  swagger-ui.enabled: true
+logging:
+  level:
+    org:
+      springdoc: DEBUG
