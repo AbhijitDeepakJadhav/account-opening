@@ -4,6 +4,8 @@ import com.api.account_opening.infra.http.mappers.AccountOpeningApplicationMappe
 import com.api.account_opening.infra.http.model.AccountOpeningApplicationRequest;
 import com.api.account_opening.infra.http.model.ProspectApplication;
 import com.api.account_opening.service.ProspectService;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,9 +25,13 @@ public class CreatePreApplicationController {
     @Autowired
     ProspectService prospectService;
 
+    ObjectMapper mapping = new ObjectMapper();
     @PostMapping("/applications/prospect")
-    public String createPreApplication(@RequestBody AccountOpeningApplicationRequest request) {
-        logger.info(request.toString());
+    public String createPreApplication(@RequestBody AccountOpeningApplicationRequest request) throws JsonProcessingException {
+
+
+        String requestJson = mapping.writeValueAsString(request);
+        logger.info("Request Body {}",requestJson);
         ProspectApplication application = mapper.mapApplicationToProspect(request);
         return prospectService.createProspect(application);
     }
